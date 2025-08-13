@@ -1,0 +1,13 @@
+services:
+  qiu-pdf:
+    build: .
+    container_name: qiu-pdf
+    restart: unless-stopped
+    environment:
+      - PORT=3004
+      - CONCURRENCY=2
+      - TIMEOUT_MS=25000
+      - MAX_BODY=5mb
+      - ALLOW_URL=true   # set true if you want to allow url mode
+    ports:
+      - "3004:3004"
